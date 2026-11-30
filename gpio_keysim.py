@@ -1,25 +1,23 @@
 from gpiozero import Button
-import pyautogui
-import json
+from config import bindings
 from signal import pause
+from evdev import UInput, ecodes
+from time import sleep
 
-def keypress(key):
-    pyautogui.press(key)
-    print("pressed: " + key)
+with UInput() as keyboard:
 
-with open("pin_config.json", "r") as f:
-    config = json.load(f)
+    def keypress(key):
+        keyboard.write(ecodes.EV_KEY, key, 1)
+        keyboard.syn()
+        sleep(0.1)
+        keyboard.write(ecodes.EV_KEY, key, 0)
+        keyboard.syn()
+        print(f"pressed: {key}")
 
-config = {}
+    for binding in bindings:
+        if binding.keypress is not None:
+            print(f"Bound Pin {binding.pin} to {binding.keypress}. function: {binding.function}")
+            btn = Button(binding.bcm, bounce_time = 0.15)
+            btn.when_pressed = lambda key=binding.keypress: keypress(key)
 
-BCM = [int(i) for i in list(config.keys())]
-
-buttons = []
-
-for pin in BCM:
-    if str(pin) in config:
-        if config[str(pin)]["Keypress"] is not None:
-            btn = Button(pin)
-            btn.when_pressed = lambda: keypress(config[str(pin)]["Keypress"])
-
-pause()
+    pause()
