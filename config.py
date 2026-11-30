@@ -1,4 +1,4 @@
-from evdev import ecodes
+from evdev import ecodes.ecodes
 from dataclasses import dataclass
 from typing import Optional, Any
 
@@ -9,6 +9,8 @@ class Binding:
     bcm: int
     function: Optional[str]
     keypress: Optional[Any]
+
+example = Binding(pin=999, bcm=999, function="Testing", keypress=ecodes["Key_ENTER"])
 
 
 bindings = [
@@ -34,121 +36,4 @@ bindings = [
     Binding(pin=22,  bcm=25, function=None, keypress=None),
     Binding(pin=37,  bcm=26, function=None, keypress=None),
     Binding(pin=13,  bcm=27, function=None, keypress=None),
-]
-
-
-all_keys = [
-    # Navigation
-    ecodes.KEY_LEFT,
-    ecodes.KEY_RIGHT,
-    ecodes.KEY_UP,
-    ecodes.KEY_DOWN,
-    ecodes.KEY_HOME,
-    ecodes.KEY_END,
-    ecodes.KEY_PGUP,
-    ecodes.KEY_PGDOWN,
-    ecodes.KEY_TAB,
-    ecodes.KEY_DELETE,
-    ecodes.KEY_BACKSPACE,
-    # Input
-    ecodes.KEY_ENTER,
-    ecodes.KEY_ESC,
-    ecodes.KEY_SPACE,
-    # Media
-    ecodes.KEY_PLAYPAUSE,
-    ecodes.KEY_NEXT,
-    ecodes.KEY_PREVIOUSTRACK,
-    ecodes.KEY_VOLUMEUP,
-    ecodes.KEY_VOLUMEDOWN,
-    ecodes.KEY_RECORD,
-    ecodes.KEY_STOP,
-    ecodes.KEY_SLOW,
-    ecodes.KEY_REWIND,
-    ecodes.KEY_FASTFORWARD,
-    ecodes.KEY_AUDIO,
-    ecodes.KEY_MUSIC,
-    ecodes.KEY_COMPUTER,
-    ecodes.KEY_EJECT,
-    ecodes.KEY_FORWARD,
-    ecodes.KEY_BACK,
-    ecodes.KEY_MAIL,
-    ecodes.KEY_SEARCH,
-    ecodes.KEY_SELECT,
-    ecodes.KEY_OK,
-    # Function keys
-    ecodes.KEY_F1,
-    ecodes.KEY_F2,
-    ecodes.KEY_F3,
-    ecodes.KEY_F4,
-    ecodes.KEY_F5,
-    ecodes.KEY_F6,
-    ecodes.KEY_F7,
-    ecodes.KEY_F8,
-    ecodes.KEY_F9,
-    ecodes.KEY_F10,
-    ecodes.KEY_F11,
-    ecodes.KEY_F12,
-    # Letters
-    ecodes.KEY_A,
-    ecodes.KEY_B,
-    ecodes.KEY_C,
-    ecodes.KEY_D,
-    ecodes.KEY_E,
-    ecodes.KEY_F,
-    ecodes.KEY_G,
-    ecodes.KEY_H,
-    ecodes.KEY_I,
-    ecodes.KEY_J,
-    ecodes.KEY_K,
-    ecodes.KEY_L,
-    ecodes.KEY_M,
-    ecodes.KEY_N,
-    ecodes.KEY_O,
-    ecodes.KEY_P,
-    ecodes.KEY_Q,
-    ecodes.KEY_R,
-    ecodes.KEY_S,
-    ecodes.KEY_T,
-    ecodes.KEY_U,
-    ecodes.KEY_V,
-    ecodes.KEY_W,
-    ecodes.KEY_X,
-    ecodes.KEY_Y,
-    ecodes.KEY_Z,
-    # Numbers
-    ecodes.KEY_0,
-    ecodes.KEY_1,
-    ecodes.KEY_2,
-    ecodes.KEY_3,
-    ecodes.KEY_4,
-    ecodes.KEY_5,
-    ecodes.KEY_6,
-    ecodes.KEY_7,
-    ecodes.KEY_8,
-    ecodes.KEY_9,
-    # Symbols
-    ecodes.KEY_AMPERSAND,
-    ecodes.KEY_ASTERISK,
-    ecodes.KEY_BACKSLASH,
-    ecodes.KEY_COLON,
-    ecodes.KEY_COMMA,
-    ecodes.KEY_DOT,
-    ecodes.KEY_EQUAL,
-    ecodes.KEY_EXCLAIM,
-    ecodes.KEY_GREATER,
-    ecodes.KEY_HASH,
-    ecodes.KEY_LEFTBRACE,
-    ecodes.KEY_LEFTPAREN,
-    ecodes.KEY_LESS,
-    ecodes.KEY_MINUS,
-    ecodes.KEY_PERCENT,
-    ecodes.KEY_PIPE,
-    ecodes.KEY_PLUS,
-    ecodes.KEY_QUESTION,
-    ecodes.KEY_QUOTE,
-    ecodes.KEY_RIGHTBRACE,
-    ecodes.KEY_RIGHTPAREN,
-    ecodes.KEY_SEMICOLON,
-    ecodes.KEY_SLASH,
-    ecodes.KEY_TILDE,
 ]
