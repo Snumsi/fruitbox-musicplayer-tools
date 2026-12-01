@@ -1,4 +1,4 @@
-from evdev import ecodes.ecodes
+from evdev.ecodes import ecodes
 from dataclasses import dataclass
 from typing import Optional, Any
 
